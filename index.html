@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Privacy Policy — SpliceUp</title>
+  <style>
+    :root {
+      --bg: #0b182b;
+      --surface: #12233d;
+      --surface-alt: #172c4b;
+      --border: rgba(255, 255, 255, 0.1);
+      --text: #f3f6fb;
+      --muted: #b6c2d6;
+      --accent: #f3c102;
+      --accent-soft: rgba(243, 193, 2, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #152b4a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(243, 193, 2, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.75rem, 3.5vw, 2.35rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span.brand-accent {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .meta-card {
+      background: rgba(11, 24, 43, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+
+    main.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    section {
+      padding: 18px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:first-child {
+      padding-top: 0;
+    }
+
+    section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Privacy Policy</div>
+      <h1>Splice<span class="brand-accent">Up</span> Privacy Policy</h1>
+      <p class="subtitle">
+        This Privacy Policy explains how <strong>Abhix</strong> collects, uses, stores, and protects
+        information when you use the <strong>SpliceUp</strong> Android application.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Application Name</span>
+          <span class="meta-value">SpliceUp</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Package Name</span>
+          <span class="meta-value"><code>com.aistudio.smartsplit.k9x4m2</code></span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Developer</span>
+          <span class="meta-value">Abhix</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Effective Date</span>
+          <span class="meta-value">November 24, 2026</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="card">
+      <section>
+        <h2><span class="num">1</span> Overview</h2>
+        <p>
+          Abhix built <strong>SpliceUp</strong> (package ID <code>com.aistudio.smartsplit.k9x4m2</code>)
+          as an expense-splitting and group ledger application. Your privacy is important to us. By
+          signing in to and using SpliceUp, you agree to the practices described in this Privacy Policy.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">2</span> Information We Collect &amp; Process</h2>
+        <p>SpliceUp collects and processes only the information necessary to provide core app functionality:</p>
+        <ul>
+          <li>
+            <strong>Google Account &amp; Authentication Information:</strong> SpliceUp requires signing in
+            with your Google account via Android Credential Manager and Firebase Authentication. When you
+            sign in, we receive your basic Google profile details: your <strong>display name</strong>,
+            <strong>email address</strong>, <strong>profile photo URL</strong> (if set on your Google account),
+            and a unique <strong>Firebase User ID</strong>.
+          </li>
+          <li>
+            <strong>Expense, Group &amp; Friends Ledger Data (Stored Locally):</strong> Expenses, split
+            calculations, group names, friend names, settlements, and activity history you create inside
+            the app are stored locally on your device using an on-device SQLite (Room) database.
+          </li>
+          <li>
+            <strong>App Preferences (Stored Locally):</strong> Settings such as your selected display
+            currency, theme mode (Light, Dark, or Auto), and app preference toggles are stored locally
+            on your device via Android DataStore Preferences.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">3</span> App Permissions</h2>
+        <p>
+          SpliceUp follows the principle of least privilege and declares only the
+          <code>android.permission.INTERNET</code> permission to authenticate your Google account with
+          Firebase Authentication and load visual resources. SpliceUp does <strong>not</strong> request
+          access to your device contacts, location, camera, microphone, SMS, or external file storage.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">4</span> How We Use Your Information</h2>
+        <ul>
+          <li>To authenticate your account securely and maintain your signed-in session.</li>
+          <li>To display your name, initials, email address, and profile avatar inside the app.</li>
+          <li>To create, organize, and calculate shared group and friend expenses on your device.</li>
+          <li>To remember your preferred currency and appearance settings across app sessions.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">5</span> Third-Party Services &amp; Data Sharing</h2>
+        <p>
+          We do <strong>not</strong> sell, rent, or trade your personal information to third parties or
+          use third-party advertising networks.
+        </p>
+        <p>
+          SpliceUp uses trusted Google infrastructure strictly for authentication:
+        </p>
+        <ul>
+          <li>
+            <strong>Google Sign-In / Android Credential Manager &amp; Firebase Authentication:</strong>
+            Used to verify your identity when you sign in. These services are governed by the
+            <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>
+            and
+            <a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer">Firebase Privacy and Security Documentation</a>.
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">6</span> Data Retention &amp; Deletion</h2>
+        <ul>
+          <li>
+            <strong>On-Device Data:</strong> All groups, friends, expenses, settlements, and preferences
+            stored on your device remain until you delete them in the app, clear the app's storage in
+            Android Settings, or uninstall SpliceUp.
+          </li>
+          <li>
+            <strong>Account Session &amp; Deletion Requests:</strong> You may sign out at any time from
+            your profile dialog inside the app. To request permanent deletion of your Firebase
+            authentication record, please email us at
+            <a href="mailto:abhijeetchoubey19@gmail.com">abhijeetchoubey19@gmail.com</a> with your
+            registered Google email address and package name
+            (<code>com.aistudio.smartsplit.k9x4m2</code>).
+          </li>
+        </ul>
+      </section>
+
+      <section>
+        <h2><span class="num">7</span> Security</h2>
+        <p>
+          Authentication requests are transmitted over encrypted HTTPS/TLS connections managed by Google
+          Play Services and Firebase Authentication. While no digital system can guarantee absolute
+          security, we take reasonable technical measures to protect your account information.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">8</span> Children's Privacy</h2>
+        <p>
+          SpliceUp is not directed to children under the age of 13 (or the minimum digital consent age
+          in your jurisdiction), and we do not knowingly collect personal information from children. If
+          you believe a child has provided personal information through the app, please contact us so we
+          can promptly remove it.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">9</span> Changes to This Privacy Policy</h2>
+        <p>
+          We may update this Privacy Policy from time to time to reflect app updates or legal
+          requirements. Any changes will be posted on this page with an updated effective date.
+        </p>
+      </section>
+
+      <section>
+        <h2><span class="num">10</span> Contact Us</h2>
+        <p>
+          If you have any questions, concerns, or data deletion requests regarding this Privacy Policy or
+          <strong>SpliceUp</strong> (<code>com.aistudio.smartsplit.k9x4m2</code>), please contact:
+        </p>
+        <p>
+          <strong>Developer:</strong> Abhix<br />
+          <strong>Email:</strong>
+          <a href="mailto:abhijeetchoubey19@gmail.com">abhijeetchoubey19@gmail.com</a>
+        </p>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Abhix &bull; SpliceUp (<code>com.aistudio.smartsplit.k9x4m2</code>)
+    </footer>
+  </div>
+</body>
+</html>
