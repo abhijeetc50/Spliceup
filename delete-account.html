@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Account &amp; Data Deletion Request — SpliceUp</title>
+  <style>
+    :root {
+      --bg: #0b182b;
+      --surface: #12233d;
+      --surface-alt: #172c4b;
+      --surface-input: #0d1d35;
+      --border: rgba(255, 255, 255, 0.12);
+      --text: #f3f6fb;
+      --muted: #b6c2d6;
+      --accent: #f3c102;
+      --accent-dark: #101828;
+      --accent-soft: rgba(243, 193, 2, 0.14);
+      --danger: #ff6b6b;
+      --danger-soft: rgba(255, 107, 107, 0.14);
+      --success: #4ade80;
+      --success-soft: rgba(74, 222, 128, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at top center, #152b4a 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 20px 64px;
+    }
+
+    header.hero {
+      background: linear-gradient(135deg, var(--surface) 0%, var(--surface-alt) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 32px 28px;
+      margin-bottom: 24px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: clamp(1.7rem, 3.5vw, 2.3rem);
+      line-height: 1.2;
+      letter-spacing: -0.02em;
+    }
+
+    h1 span.brand-accent {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+
+    .meta-card {
+      background: rgba(11, 24, 43, 0.55);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+
+    .meta-label {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+      margin-bottom: 3px;
+    }
+
+    .meta-value {
+      font-size: 0.95rem;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.9em;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 2px 6px;
+      border-radius: 6px;
+      color: var(--accent);
+    }
+
+    main.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 28px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.22);
+    }
+
+    section {
+      padding: 20px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    section:first-child {
+      padding-top: 0;
+    }
+
+    section:last-child {
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+
+    h2 {
+      margin: 0 0 12px;
+      font-size: 1.2rem;
+      color: #ffffff;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    h2 .num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-size: 0.85rem;
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    p {
+      margin: 0 0 12px;
+      color: var(--muted);
+    }
+
+    p:last-child {
+      margin-bottom: 0;
+    }
+
+    ul, ol {
+      margin: 8px 0 12px;
+      padding-left: 20px;
+      color: var(--muted);
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    li strong {
+      color: var(--text);
+    }
+
+    .form-grid {
+      display: grid;
+      gap: 16px;
+      margin-top: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface-input);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(243, 193, 2, 0.16);
+    }
+
+    textarea {
+      min-height: 92px;
+      resize: vertical;
+    }
+
+    .checkbox-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: var(--danger-soft);
+      border: 1px solid rgba(255, 107, 107, 0.28);
+      border-radius: 12px;
+      padding: 12px 14px;
+      cursor: pointer;
+    }
+
+    .checkbox-row input[type="checkbox"] {
+      margin-top: 4px;
+      width: 18px;
+      height: 18px;
+      accent-color: var(--danger);
+      flex-shrink: 0;
+      cursor: pointer;
+    }
+
+    .checkbox-row span {
+      font-size: 0.92rem;
+      color: var(--text);
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 6px;
+    }
+
+    button {
+      appearance: none;
+      border: none;
+      border-radius: 12px;
+      padding: 13px 20px;
+      font: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    button:active {
+      transform: translateY(1px);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #160a0a;
+    }
+
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger:hover,
+    .btn-secondary:hover {
+      opacity: 0.92;
+    }
+
+    .notice {
+      margin-top: 16px;
+      border-radius: 14px;
+      padding: 16px;
+      display: none;
+    }
+
+    .notice.visible {
+      display: block;
+    }
+
+    .notice.error {
+      background: var(--danger-soft);
+      border: 1px solid rgba(255, 107, 107, 0.35);
+      color: #ffd5d5;
+    }
+
+    .notice.success {
+      background: var(--success-soft);
+      border: 1px solid rgba(74, 222, 128, 0.35);
+      color: #dcfce7;
+    }
+
+    .preview-box {
+      margin-top: 12px;
+      background: rgba(11, 24, 43, 0.72);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.84rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text);
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 24px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero">
+      <div class="badge">Account &amp; Data Deletion</div>
+      <h1>Splice<span class="brand-accent">Up</span> Account Deletion Request</h1>
+      <p class="subtitle">
+        Use this page to permanently delete your <strong>SpliceUp</strong> account and all associated
+        personal, group, expense, and ledger data managed by <strong>Abhix</strong>.
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-card">
+          <span class="meta-label">Application Name</span>
+          <span class="meta-value">SpliceUp</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Package Name</span>
+          <span class="meta-value"><code>com.aistudio.smartsplit.k9x4m2</code></span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Developer</span>
+          <span class="meta-value">Abhix</span>
+        </div>
+        <div class="meta-card">
+          <span class="meta-label">Support Contact</span>
+          <span class="meta-value">
+            <a href="mailto:abhijeetchoubey19@gmail.com">abhijeetchoubey19@gmail.com</a>
+          </span>
+        </div>
+      </div>
+    </header>
+
+    <main class="card">
+      <section>
+        <h2><span class="num">1</span> Request Account &amp; Data Deletion Online</h2>
+        <p>
+          Complete the form below with the Google email address (or account identifier) used in
+          <strong>SpliceUp</strong>. Submitting will prepare a verified deletion request addressed to
+          our support team at <a href="mailto:abhijeetchoubey19@gmail.com">abhijeetchoubey19@gmail.com</a>.
+        </p>
+
+        <form id="deletionForm" class="form-grid" novalidate>
+          <div class="field">
+            <label for="accountEmail">Registered Google Email or Phone Identifier *</label>
+            <input
+              id="accountEmail"
+              name="accountEmail"
+              type="text"
+              autocomplete="email"
+              placeholder="you@example.com or 10-digit phone number"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label for="signInMethod">Sign-In Method *</label>
+            <select id="signInMethod" name="signInMethod">
+              <option value="Google Sign-In">Google Sign-In (Cloud Account)</option>
+              <option value="Phone Login">Phone Login (On-Device Account)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="fullName">Account Display Name (Optional)</label>
+            <input
+              id="fullName"
+              name="fullName"
+              type="text"
+              autocomplete="name"
+              placeholder="Name shown in your SpliceUp profile"
+            />
+          </div>
+
+          <div class="field">
+            <label for="reason">Additional Notes or Reason (Optional)</label>
+            <textarea
+              id="reason"
+              name="reason"
+              placeholder="Optional feedback or details to help locate your account"
+            ></textarea>
+          </div>
+
+          <label class="checkbox-row" for="confirmAck">
+            <input id="confirmAck" name="confirmAck" type="checkbox" />
+            <span>
+              I understand that deleting my <strong>SpliceUp</strong> account is permanent and will
+              erase all of my groups, expenses, balances, friends, settlements, activity logs, and
+              preferences, and cannot be undone.
+            </span>
+          </label>
+
+          <div class="actions">
+            <button type="submit" class="btn-danger">Submit Deletion Request</button>
+            <button type="button" id="copyBtn" class="btn-secondary">Copy Request Text</button>
+          </div>
+        </form>
+
+        <div id="formError" class="notice error" role="alert"></div>
+
+        <div id="formSuccess" class="notice success" role="status">
+          <strong>Deletion request prepared!</strong>
+          <p id="successSummary" style="margin-top: 6px; color: inherit;"></p>
+          <div id="requestPreview" class="preview-box"></div>
+          <p style="margin-top: 10px; color: inherit;">
+            If your email app did not open automatically, please send the details above to
+            <a id="directMailLink" href="mailto:abhijeetchoubey19@gmail.com">abhijeetchoubey19@gmail.com</a>.
+          </p>
+        </div>
+      </section>
+
+      <section>
+        <h2><span class="num">2</span> Delete Instantly Inside the SpliceUp App</h2>
+        <p>You can also delete your account and all associated data immediately from within SpliceUp:</p>
+        <ol>
+          <li>Open <strong>SpliceUp</strong> and sign in to your account.</li>
+          <li>Tap your <strong>Profile / Account icon</strong> in the top-right corner of the screen.</li>
+          <li>Select <strong>Delete Account &amp; All Data</strong> at the bottom of the dialog.</li>
+          <li>Confirm <strong>Delete Everything</strong> (and verify with Google if prompted).</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2><span class="num">3</span> Data Deleted &amp; Retention Policy</h2>
+        <p>When your account deletion is completed, we permanently erase all data associated with your account:</p>
+        <ul>
+          <li>
+            <strong>Authentication &amp; Profile Records:</strong> Your Firebase Authentication account,
+            Firebase User ID (UID), display name, email address, and profile photo reference.
+          </li>
+          <li>
+            <strong>Cloud &amp; On-Device Ledger Data:</strong> All groups, group memberships, shared
+            expenses, split allocations, friend lists, email invite records, settlement history, and
+            activity notifications stored in Cloud Firestore and local Room storage.
+          </li>
+          <li>
+            <strong>Preferences &amp; Settings:</strong> Display currency, theme mode, biometric lock
+            preference, and notification toggles.
+          </li>
+          <li>
+            <strong>Retention Timeline:</strong> In-app deletions take effect immediately. Requests
+            submitted through this web form or by email are verified and permanently deleted within
+            <strong>7 days</strong> (with automated system snapshots expiring within a maximum of
+            30 days). No personal financial or ledger data is retained after deletion.
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      &copy; 2026 Abhix &bull; SpliceUp (<code>com.aistudio.smartsplit.k9x4m2</code>) &bull;
+      <a href="privacy-policy.html">Privacy Policy</a>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      const SUPPORT_EMAIL = "abhijeetchoubey19@gmail.com";
+      const PACKAGE_ID = "com.aistudio.smartsplit.k9x4m2";
+
+      const form = document.getElementById("deletionForm");
+      const accountEmailEl = document.getElementById("accountEmail");
+      const signInMethodEl = document.getElementById("signInMethod");
+      const fullNameEl = document.getElementById("fullName");
+      const reasonEl = document.getElementById("reason");
+      const confirmAckEl = document.getElementById("confirmAck");
+      const copyBtn = document.getElementById("copyBtn");
+      const formError = document.getElementById("formError");
+      const formSuccess = document.getElementById("formSuccess");
+      const successSummary = document.getElementById("successSummary");
+      const requestPreview = document.getElementById("requestPreview");
+      const directMailLink = document.getElementById("directMailLink");
+
+      function showError(message) {
+        formSuccess.classList.remove("visible");
+        formError.textContent = message;
+        formError.classList.add("visible");
+      }
+
+      function clearError() {
+        formError.textContent = "";
+        formError.classList.remove("visible");
+      }
+
+      function buildPayload() {
+        const accountId = accountEmailEl.value.trim();
+        const method = signInMethodEl.value;
+        const name = fullNameEl.value.trim();
+        const notes = reasonEl.value.trim();
+        const timestamp = new Date().toISOString();
+        const refId = "DEL-" + Math.random().toString(36).slice(2, 8).toUpperCase();
+
+        const subject = "SpliceUp Account & Data Deletion Request (" + refId + ")";
+        const lines = [
+          "Hello Abhix Support,",
+          "",
+          "Please permanently delete my SpliceUp account and all associated data (groups, expenses, members, friends, settlements, activity logs, preferences, and authentication record).",
+          "",
+          "Reference ID: " + refId,
+          "Application: SpliceUp (" + PACKAGE_ID + ")",
+          "Registered Email / Phone: " + accountId,
+          "Sign-In Method: " + method,
+          "Display Name: " + (name || "Not provided"),
+          "Notes: " + (notes || "None"),
+          "Submitted At (UTC): " + timestamp
+        ];
+
+        return {
+          refId: refId,
+          accountId: accountId,
+          subject: subject,
+          body: lines.join("\n")
+        };
+      }
+
+      function validateInputs() {
+        const accountId = accountEmailEl.value.trim();
+        if (!accountId || accountId.length < 3) {
+          showError("Please enter the registered email address or phone number associated with your account.");
+          accountEmailEl.focus();
+          return false;
+        }
+        if (!confirmAckEl.checked) {
+          showError("Please confirm that you understand account and data deletion is permanent.");
+          confirmAckEl.focus();
+          return false;
+        }
+        clearError();
+        return true;
+      }
+
+      form.addEventListener("submit", function (event) {
+        event.preventDefault();
+        if (!validateInputs()) return;
+
+        const payload = buildPayload();
+        const mailtoHref =
+          "mailto:" + SUPPORT_EMAIL +
+          "?subject=" + encodeURIComponent(payload.subject) +
+          "&body=" + encodeURIComponent(payload.body);
+
+        successSummary.textContent =
+          "Reference " + payload.refId + " is ready for " + payload.accountId +
+          ". Your email client should open with the pre-filled deletion request.";
+        requestPreview.textContent = "To: " + SUPPORT_EMAIL + "\nSubject: " + payload.subject + "\n\n" + payload.body;
+        directMailLink.setAttribute("href", mailtoHref);
+        formSuccess.classList.add("visible");
+
+        window.location.href = mailtoHref;
+      });
+
+      copyBtn.addEventListener("click", async function () {
+        if (!validateInputs()) return;
+        const payload = buildPayload();
+        const fullText = "To: " + SUPPORT_EMAIL + "\nSubject: " + payload.subject + "\n\n" + payload.body;
+
+        try {
+          await navigator.clipboard.writeText(fullText);
+          successSummary.textContent =
+            "Reference " + payload.refId + " copied to your clipboard. Paste and send it to " + SUPPORT_EMAIL + ".";
+          requestPreview.textContent = fullText;
+          formSuccess.classList.add("visible");
+        } catch (err) {
+          successSummary.textContent =
+            "Copy the prepared deletion request below and email it to " + SUPPORT_EMAIL + ":";
+          requestPreview.textContent = fullText;
+          formSuccess.classList.add("visible");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
